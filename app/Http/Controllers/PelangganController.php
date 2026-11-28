@@ -9,18 +9,18 @@ class PelangganController extends Controller
 {
     
     public function index()
-{
+    {
     $pelanggans = Pelanggan::latest()->paginate(10);
     return view('pelanggan.index', compact('pelanggans'));
-}
+    }
 
-public function create()
-{
+    public function create()
+    {
     return view('pelanggan.create');
-}
+    }
 
-public function store(Request $request)
-{
+    public function store(Request $request)
+    {
     $data = $request->validate([
         'nama'   => 'required|string|max:100',
         'no_hp'  => 'required|numeric|digits_between:10,13|unique:pelanggans,no_hp',
@@ -30,15 +30,15 @@ public function store(Request $request)
     Pelanggan::create($data);
 
     return redirect()->route('pelanggan.index')->with('success', 'Pelanggan berhasil ditambahkan');
-}
+    }
 
-public function edit(Pelanggan $pelanggan)
-{
-    return view('pelanggan.edit', compact('pelanggan'));
-}
+    public function edit(Pelanggan $pelanggan)
+    {
+    return view('pelanggan.edit', compact('pelanggan'));    
+    }
 
-public function update(Request $request, Pelanggan $pelanggan)
-{
+    public function update(Request $request, Pelanggan $pelanggan)
+    {
     $data = $request->validate([
         'nama'   => 'required|string|max:100',
         'no_hp'  => 'required|numeric|digits_between:10,13|unique:pelanggans,no_hp,' . $pelanggan->id,
@@ -48,6 +48,12 @@ public function update(Request $request, Pelanggan $pelanggan)
     $pelanggan->update($data);
 
     return redirect()->route('pelanggan.index')->with('success', 'Data pelanggan diperbarui');
-}
+    }
 
+        public function destroy(Pelanggan $pelanggan)
+    {
+        $pelanggan->delete();
+
+        return redirect()->route('pelanggan.index')->with('success', 'Pelanggan dihapus');
+    }
 }   

@@ -34,6 +34,9 @@
                             <li class="nav-item">
                                 <a class="nav-link" href="{{ route('pelanggan.index') }}">Pelanggan</a>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('kategori.index') }}">Kategori</a>
+                            </li>
                         @endauth
                     </ul>
 

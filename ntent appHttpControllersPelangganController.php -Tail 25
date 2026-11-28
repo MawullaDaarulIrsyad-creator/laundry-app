@@ -1,0 +1,61 @@
+[1mdiff --git a/app/Http/Controllers/PelangganController.php b/app/Http/Controllers/PelangganController.php[m
+[1mindex 6f6cc09..edecb80 100644[m
+[1m--- a/app/Http/Controllers/PelangganController.php[m
+[1m+++ b/app/Http/Controllers/PelangganController.php[m
+[36m@@ -9,18 +9,18 @@[m [mclass PelangganController extends Controller[m
+ {[m
+     [m
+     public function index()[m
+[31m-{[m
+[32m+[m[32m    {[m
+     $pelanggans = Pelanggan::latest()->paginate(10);[m
+     return view('pelanggan.index', compact('pelanggans'));[m
+[31m-}[m
+[32m+[m[32m    }[m
+ [m
+[31m-public function create()[m
+[31m-{[m
+[32m+[m[32m    public function create()[m
+[32m+[m[32m    {[m
+     return view('pelanggan.create');[m
+[31m-}[m
+[32m+[m[32m    }[m
+ [m
+[31m-public function store(Request $request)[m
+[31m-{[m
+[32m+[m[32m    public function store(Request $request)[m
+[32m+[m[32m    {[m
+     $data = $request->validate([[m
+         'nama'   => 'required|string|max:100',[m
+         'no_hp'  => 'required|numeric|digits_between:10,13|unique:pelanggans,no_hp',[m
+[36m@@ -30,15 +30,15 @@[m [mpublic function store(Request $request)[m
+     Pelanggan::create($data);[m
+ [m
+     return redirect()->route('pelanggan.index')->with('success', 'Pelanggan berhasil ditambahkan');[m
+[31m-}[m
+[32m+[m[32m    }[m
+ [m
+[31m-public function edit(Pelanggan $pelanggan)[m
+[31m-{[m
+[32m+[m[32m    public function edit(Pelanggan $pelanggan)[m
+[32m+[m[32m    {[m
+     return view('pelanggan.edit', compact('pelanggan'));[m
+[31m-}[m
+[32m+[m[32m    }[m
+ [m
+[31m-public function update(Request $request, Pelanggan $pelanggan)[m
+[31m-{[m
+[32m+[m[32m    public function update(Request $request, Pelanggan $pelanggan)[m
+[32m+[m[32m    {[m
+     $data = $request->validate([[m
+         'nama'   => 'required|string|max:100',[m
+         'no_hp'  => 'required|numeric|digits_between:10,13|unique:pelanggans,no_hp,' . $pelanggan->id,[m
+[36m@@ -48,6 +48,6 @@[m [mpublic function update(Request $request, Pelanggan $pelanggan)[m
+     $pelanggan->update($data);[m
+ [m
+     return redirect()->route('pelanggan.index')->with('success', 'Data pelanggan diperbarui');[m
+[31m-}[m
+[32m+[m[32m    }[m
+ [m
+ }   [m
+\ No newline at end of file[m

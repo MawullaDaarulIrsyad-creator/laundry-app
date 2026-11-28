@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PelangganController;
+use App\Http\Controllers\KategoriController;
 
 Route::get('/', function () {
     return auth()->check() ? redirect('/home') : redirect()->route('login');
@@ -13,4 +14,5 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name
 
 Route::middleware('auth')->group(function () {
     Route::resource('pelanggan', PelangganController::class)->except('show');
+    Route::resource('kategori', KategoriController::class)->except('show');
 });
