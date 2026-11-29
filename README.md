@@ -21,14 +21,14 @@ otomatis dari berat cucian dan harga layanan yang dipilih.
 
 ## Teknologi
 
-- Laravel [versi, cek dengan `php artisan --version`] dan PHP [versi, cek dengan `php -v`]
+- Laravel 13.44.1 dan PHP 8.5.12
 - MySQL
 - Blade Template
 - Bootstrap 5 (via Laravel UI dan Vite)
 
 ## Cara Menjalankan
 
-Prasyarat: PHP 8.2 atau lebih baru, Composer, Node.js, dan MySQL.
+Prasyarat: PHP 8.3 atau lebih baru, Composer, Node.js, dan MySQL.
 
 1. Clone repository:
    `git clone https://github.com/MawullaDaarulIrsyad-creator/laundry-app.git`
