@@ -53,9 +53,14 @@ class LayananController extends Controller
     }
 
     public function destroy(Layanan $layanan)
-    {
-        $layanan->delete();
-
-        return redirect()->route('layanan.index')->with('success', 'Layanan dihapus');
+{
+    if ($layanan->pesanans()->exists()) {
+        return redirect()->route('layanan.index')
+            ->with('error', 'Layanan masih dipakai pesanan, tidak bisa dihapus');
     }
+
+    $layanan->delete();
+
+    return redirect()->route('layanan.index')->with('success', 'Layanan dihapus');
+}
 }

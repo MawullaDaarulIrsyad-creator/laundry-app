@@ -47,7 +47,7 @@ public function update(Request $request, Kategori $kategori)
     }
 
 public function destroy(Kategori $kategori)
-    {
+{
     if ($kategori->layanans()->exists()) {
         return redirect()->route('kategori.index')
             ->with('error', 'Kategori masih dipakai oleh layanan, tidak bisa dihapus');
@@ -56,5 +56,5 @@ public function destroy(Kategori $kategori)
     $kategori->delete();
 
     return redirect()->route('kategori.index')->with('success', 'Kategori dihapus');
-    }
+}
 }

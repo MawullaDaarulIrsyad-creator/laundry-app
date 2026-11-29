@@ -40,6 +40,9 @@
                             <li class="nav-item">
                                 <a class="nav-link" href="{{ route('layanan.index') }}">Layanan</a>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('pesanan.index') }}">Pesanan</a>
+                            </li>
                         @endauth
                     </ul>
 
