@@ -8,18 +8,18 @@ use Illuminate\Http\Request;
 class KategoriController extends Controller
 {
     
-    public function index()
+public function index()
     {
     $kategoris = Kategori::latest()->paginate(10);
     return view('kategori.index', compact('kategoris'));
     }
 
-    public function create()
+public function create()
     {
     return view('kategori.create');
     }
 
-    public function store(Request $request)
+public function store(Request $request)
     {
     $data = $request->validate([
         'nama' => 'required|string|max:100|unique:kategoris,nama',
@@ -30,12 +30,12 @@ class KategoriController extends Controller
     return redirect()->route('kategori.index')->with('success', 'Kategori berhasil ditambahkan');
     }
 
-    public function edit(Kategori $kategori)
+public function edit(Kategori $kategori)
     {  
     return view('kategori.edit', compact('kategori'));
     }
 
-    public function update(Request $request, Kategori $kategori)
+public function update(Request $request, Kategori $kategori)
     {
     $data = $request->validate([
         'nama' => 'required|string|max:100|unique:kategoris,nama,' . $kategori->id,
@@ -46,8 +46,13 @@ class KategoriController extends Controller
     return redirect()->route('kategori.index')->with('success', 'Kategori diperbarui');
     }
 
-    public function destroy(Kategori $kategori)
+public function destroy(Kategori $kategori)
     {
+    if ($kategori->layanans()->exists()) {
+        return redirect()->route('kategori.index')
+            ->with('error', 'Kategori masih dipakai oleh layanan, tidak bisa dihapus');
+    }
+
     $kategori->delete();
 
     return redirect()->route('kategori.index')->with('success', 'Kategori dihapus');
